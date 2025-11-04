@@ -234,7 +234,7 @@ export default function Paywall() {
               </div>
               <Button 
                 className="w-full" 
-                onClick={() => handleUpgrade(process.env.VITE_STRIPE_PRICE_PREMIUM_MONTHLY || '', 'premium_monthly')}
+                onClick={() => handleUpgrade(import.meta.env.VITE_STRIPE_PRICE_PREMIUM_MONTHLY || '', 'premium_monthly')}
                 disabled={createCheckoutMutation.isPending}
               >
                 {createCheckoutMutation.isPending ? '処理中...' : '今すぐアップグレード'}
@@ -283,7 +283,7 @@ export default function Paywall() {
               </div>
               <Button 
                 className="w-full bg-green-600 hover:bg-green-700" 
-                onClick={() => handleUpgrade(process.env.VITE_STRIPE_PRICE_PREMIUM_YEARLY || '', 'premium_yearly')}
+                onClick={() => handleUpgrade(import.meta.env.VITE_STRIPE_PRICE_PREMIUM_YEARLY || '', 'premium_yearly')}
                 disabled={createCheckoutMutation.isPending}
               >
                 {createCheckoutMutation.isPending ? '処理中...' : '年額プランで始める'}
@@ -353,7 +353,7 @@ export default function Paywall() {
         <Button 
           size="lg" 
           className="text-lg px-8"
-          onClick={() => handleUpgrade(process.env.VITE_STRIPE_PRICE_PREMIUM_MONTHLY || '', 'premium_monthly')}
+          onClick={() => handleUpgrade(import.meta.env.VITE_STRIPE_PRICE_PREMIUM_MONTHLY || '', 'premium_monthly')}
           disabled={createCheckoutMutation.isPending}
         >
           無料トライアルを開始
