@@ -15,6 +15,13 @@
       "when": 1762220239095,
       "tag": "0001_condemned_expediter",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1762226150558,
+      "tag": "0002_gray_senator_kelly",
+      "breakpoints": true
     }
   ]
 }

@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
+import Paywall from "./pages/Paywall";
 import Analytics from "./pages/Analytics";
 import Profile from "./pages/Profile";
 import CourseMode from "./pages/CourseMode";
@@ -17,6 +18,7 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/dashboard"} component={Dashboard} />
+      <Route path={"/paywall"} component={Paywall} />
       <Route path={"/analytics"} component={Analytics} />
       <Route path={"/profile"} component={Profile} />
       <Route path={"/course"} component={CourseMode} />

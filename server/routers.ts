@@ -249,6 +249,54 @@ export const appRouter = router({
       };
     }),
   }),
+
+  stripe: router({    createCheckoutSession: protectedProcedure
+      .input(z.object({
+        priceId: z.string(),
+        productId: z.string(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+        const origin = ctx.req.headers.origin || 'http://localhost:3000';
+        
+        const session = await stripe.checkout.sessions.create({
+          mode: 'subscription',
+          payment_method_types: ['card'],
+          line_items: [
+            {
+              price: input.priceId,
+              quantity: 1,
+            },
+          ],
+          success_url: `${origin}/dashboard?session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${origin}/paywall`,
+          customer_email: ctx.user.email || undefined,
+          client_reference_id: ctx.user.id.toString(),
+          metadata: {
+            user_id: ctx.user.id.toString(),
+            customer_email: ctx.user.email || '',
+            customer_name: ctx.user.name || '',
+            product_id: input.productId,
+          },
+          allow_promotion_codes: true,
+          subscription_data: {
+            trial_period_days: 7,
+          },
+        });
+        
+        return { url: session.url };
+      }),
+      
+    getSubscription: protectedProcedure.query(async ({ ctx }) => {
+      // TODO: Implement subscription retrieval from database
+      return null;
+    }),
+    
+    cancelSubscription: protectedProcedure.mutation(async ({ ctx }) => {
+      // TODO: Implement subscription cancellation
+      return { success: true };
+    }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;
