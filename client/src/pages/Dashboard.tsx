@@ -6,6 +6,7 @@ import { Camera, Scan, Mic, TrendingUp, Utensils, Plus } from "lucide-react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { useState, useMemo } from "react";
+import RecordMealModal from "@/components/RecordMealModal";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -25,6 +26,8 @@ export default function Dashboard() {
     {},
     { enabled: !!user }
   );
+  
+  const [recordModalOpen, setRecordModalOpen] = useState(false);
 
   return (
     <DashboardLayout>
@@ -37,7 +40,7 @@ export default function Dashboard() {
 
         {/* Quick Actions */}
         <div className="grid md:grid-cols-3 gap-4">
-          <Card className="hover:border-primary/40 transition-colors cursor-pointer">
+          <Card className="hover:border-primary/40 transition-colors cursor-pointer" onClick={() => setRecordModalOpen(true)}>
             <CardContent className="pt-6">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
@@ -51,7 +54,7 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="hover:border-secondary/40 transition-colors cursor-pointer">
+          <Card className="hover:border-secondary/40 transition-colors cursor-pointer" onClick={() => setRecordModalOpen(true)}>
             <CardContent className="pt-6">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
@@ -65,7 +68,7 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="hover:border-primary/40 transition-colors cursor-pointer">
+          <Card className="hover:border-primary/40 transition-colors cursor-pointer" onClick={() => setRecordModalOpen(true)}>
             <CardContent className="pt-6">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
@@ -133,7 +136,7 @@ export default function Dashboard() {
                 ))}
               </div>
             )}
-            <Button>
+            <Button onClick={() => setRecordModalOpen(true)}>
               <Plus className="w-4 h-4 mr-2" />
               食事を記録する
             </Button>
@@ -154,6 +157,8 @@ export default function Dashboard() {
           </CardContent>
         </Card>
       </div>
+      
+      <RecordMealModal open={recordModalOpen} onClose={() => setRecordModalOpen(false)} />
     </DashboardLayout>
   );
 }
