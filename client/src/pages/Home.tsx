@@ -1,3 +1,4 @@
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { 
@@ -14,9 +15,14 @@ import {
   Clock,
   Target
 } from "lucide-react";
-import { APP_TITLE } from "@/const";
+import { APP_TITLE, getLoginUrl } from "@/const";
+import { Link } from "wouter";
 
 export default function Home() {
+  // The userAuth hooks provides authentication state
+  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
+  let { user, loading, error, isAuthenticated, logout } = useAuth();
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: 'smooth' });
@@ -35,7 +41,13 @@ export default function Home() {
             <button onClick={() => scrollToSection('features')} className="text-foreground/80 hover:text-foreground transition-colors">機能</button>
             <button onClick={() => scrollToSection('benefits')} className="text-foreground/80 hover:text-foreground transition-colors">特徴</button>
             <button onClick={() => scrollToSection('pricing')} className="text-foreground/80 hover:text-foreground transition-colors">料金</button>
-            <Button onClick={() => scrollToSection('download')}>今すぐ始める</Button>
+            {isAuthenticated ? (
+              <Link href="/dashboard">
+                <Button>ダッシュボード</Button>
+              </Link>
+            ) : (
+              <Button onClick={() => scrollToSection('download')}>今すぐ始める</Button>
+            )}
           </div>
         </div>
       </nav>
@@ -58,14 +70,19 @@ export default function Home() {
                 PFC・糖質・食塩相当量を正確に管理し、続けられる仕組みまで面倒を引き受けます。
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="text-lg px-8 py-6">
-                  <Smartphone className="mr-2 w-5 h-5" />
-                  App Storeからダウンロード
-                </Button>
-                <Button size="lg" variant="outline" className="text-lg px-8 py-6">
-                  <Smartphone className="mr-2 w-5 h-5" />
-                  Google Playからダウンロード
-                </Button>
+                {isAuthenticated ? (
+                  <Link href="/dashboard">
+                    <Button size="lg" className="text-lg px-8 py-6">
+                      ダッシュボードへ
+                    </Button>
+                  </Link>
+                ) : (
+                  <a href={getLoginUrl()}>
+                    <Button size="lg" className="text-lg px-8 py-6">
+                      無料で始める
+                    </Button>
+                  </a>
+                )}
               </div>
               <p className="text-sm text-muted-foreground">
                 7日間無料トライアル / クレジットカード不要
